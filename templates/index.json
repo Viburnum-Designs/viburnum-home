@@ -14,6 +14,24 @@
       "disabled": true,
       "settings": {}
     },
+    "v_page_banner_NUKAfQ": {
+      "type": "v-page-banner",
+      "name": "V Page Banner",
+      "settings": {
+        "image": "shopify://shop_images/holiday-collection--desktop__v2.webp",
+        "image_mobile": "shopify://shop_images/holiday-collection--mobile__v2.webp",
+        "title": "Our Winter Collection",
+        "title_bottom_margin": "0",
+        "title_mobile_bottom_margin": "0",
+        "text": "",
+        "content_position": "center-center",
+        "color": "#ffffff",
+        "overlay_background": "#683a05",
+        "overlay_opacity": 10,
+        "link": "shopify://collections/holiday-collection",
+        "button_text": "Explore"
+      }
+    },
     "v_home_slideshow_nKq3G9": {
       "type": "v-home-slideshow",
       "blocks": {
@@ -239,24 +257,6 @@
         "reverse-on-mobile": false
       }
     },
-    "v_page_banner_NUKAfQ": {
-      "type": "v-page-banner",
-      "name": "V Page Banner",
-      "settings": {
-        "image": "shopify://shop_images/holiday-collection--desktop__v2.webp",
-        "image_mobile": "shopify://shop_images/holiday-collection--mobile__v2.webp",
-        "title": "Our Winter Collection",
-        "title_bottom_margin": "0",
-        "title_mobile_bottom_margin": "0",
-        "text": "",
-        "content_position": "center-center",
-        "color": "#ffffff",
-        "overlay_background": "#683a05",
-        "overlay_opacity": 10,
-        "link": "shopify://collections/holiday-collection",
-        "button_text": "Explore"
-      }
-    },
     "v_featured_collection_carousel_myXTbe": {
       "type": "v-featured-collection-carousel",
       "name": "V Featured Collection Carousel",
@@ -315,11 +315,11 @@
   },
   "order": [
     "main",
-    "v_home_slideshow_nKq3G9",
+    "v_page_banner_NUKAfQ",
     "v_home_collections_F4AJx3",
     "v_grid_BUc7Tt",
     "v_grid_pFxBLk",
-    "v_page_banner_NUKAfQ",
+    "v_home_slideshow_nKq3G9",
     "v_featured_collection_carousel_myXTbe",
     "home_message_4T7nip",
     "1787583460df67f7bf"
