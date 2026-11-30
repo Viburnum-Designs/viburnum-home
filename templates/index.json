@@ -32,47 +32,21 @@
         "button_text": "Explore"
       }
     },
-    "v_home_slideshow_nKq3G9": {
-      "type": "v-home-slideshow",
-      "blocks": {
-        "slide_DAiX6d": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/slider-banner-1__v4.webp",
-            "content_bg": "#474d48",
-            "content-alignment": "left",
-            "overlay-color": "#ffffff",
-            "title": "Artistry In Full Bloom",
-            "subheading": "Sculptural, premium faux greenery crafted to complement modern luxury living spaces.",
-            "cta": "Shop Decor",
-            "url": "shopify://collections/home-decor"
-          }
-        },
-        "slide_HktfCb": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/slider-banner-2__v4.webp",
-            "content_bg": "#474d48",
-            "content-alignment": "center",
-            "overlay-color": "#ffffff",
-            "title": "Modern Living Greenery",
-            "subheading": "Elevate your space with timeless, hand-crafted botanical art.",
-            "cta": "Shop Signature Moss",
-            "url": "shopify://collections/signature-moss"
-          }
-        }
-      },
-      "block_order": [
-        "slide_DAiX6d",
-        "slide_HktfCb"
-      ],
-      "name": "V Slideshow",
+    "v_featured_collection_carousel_myXTbe": {
+      "type": "v-featured-collection-carousel",
+      "name": "V Featured Collection Carousel",
       "settings": {
-        "layout": "full-width",
-        "controls-color": "#ffffff",
+        "title": "Holiday Exclusives",
+        "top_padding": "0",
+        "bottom_padding": "max",
+        "collection": "holiday-collection",
+        "controls-color": "#000000",
         "autoplay": false,
         "autoplay_delay": 3,
-        "autoplay-hover-pause": false
+        "autoplay-hover-pause": false,
+        "product-columns": 4,
+        "product-limit": 6,
+        "view_more_image": "shopify://shop_images/holiday-collection--mobile.webp"
       }
     },
     "v_home_collections_F4AJx3": {
@@ -257,21 +231,47 @@
         "reverse-on-mobile": false
       }
     },
-    "v_featured_collection_carousel_myXTbe": {
-      "type": "v-featured-collection-carousel",
-      "name": "V Featured Collection Carousel",
+    "v_home_slideshow_nKq3G9": {
+      "type": "v-home-slideshow",
+      "blocks": {
+        "slide_DAiX6d": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slider-banner-1__v4.webp",
+            "content_bg": "#474d48",
+            "content-alignment": "left",
+            "overlay-color": "#ffffff",
+            "title": "Artistry In Full Bloom",
+            "subheading": "Sculptural, premium faux greenery crafted to complement modern luxury living spaces.",
+            "cta": "Shop Decor",
+            "url": "shopify://collections/home-decor"
+          }
+        },
+        "slide_HktfCb": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slider-banner-2__v4.webp",
+            "content_bg": "#474d48",
+            "content-alignment": "center",
+            "overlay-color": "#ffffff",
+            "title": "Modern Living Greenery",
+            "subheading": "Elevate your space with timeless, hand-crafted botanical art.",
+            "cta": "Shop Signature Moss",
+            "url": "shopify://collections/signature-moss"
+          }
+        }
+      },
+      "block_order": [
+        "slide_DAiX6d",
+        "slide_HktfCb"
+      ],
+      "name": "V Slideshow",
       "settings": {
-        "title": "Holiday Exclusives",
-        "top_padding": "0",
-        "bottom_padding": "max",
-        "collection": "holiday-collection",
-        "controls-color": "#000000",
+        "layout": "full-width",
+        "controls-color": "#ffffff",
         "autoplay": false,
         "autoplay_delay": 3,
-        "autoplay-hover-pause": false,
-        "product-columns": 4,
-        "product-limit": 6,
-        "view_more_image": "shopify://shop_images/holiday-collection--mobile.webp"
+        "autoplay-hover-pause": false
       }
     },
     "home_message_4T7nip": {
@@ -316,11 +316,11 @@
   "order": [
     "main",
     "v_page_banner_NUKAfQ",
-    "v_home_collections_F4AJx3",
+    "v_featured_collection_carousel_myXTbe",
     "v_grid_BUc7Tt",
     "v_grid_pFxBLk",
     "v_home_slideshow_nKq3G9",
-    "v_featured_collection_carousel_myXTbe",
+    "v_home_collections_F4AJx3",
     "home_message_4T7nip",
     "1787583460df67f7bf"
   ]
