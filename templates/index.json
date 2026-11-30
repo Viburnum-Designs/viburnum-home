@@ -243,8 +243,8 @@
       "type": "v-page-banner",
       "name": "V Page Banner",
       "settings": {
-        "image": "shopify://shop_images/holiday-collection--desktop.webp",
-        "image_mobile": "shopify://shop_images/holiday-collection--mobile.webp",
+        "image": "shopify://shop_images/holiday-collection--desktop__v2.webp",
+        "image_mobile": "shopify://shop_images/holiday-collection--mobile__v2.webp",
         "title": "Our Winter Collection",
         "title_bottom_margin": "0",
         "title_mobile_bottom_margin": "0",
