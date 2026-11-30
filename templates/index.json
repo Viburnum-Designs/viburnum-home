@@ -264,20 +264,21 @@
         "collection_ky7WMK",
         "collection_CDzJA6"
       ],
+      "custom_css": [],
       "name": "V Collection list",
       "settings": {
         "title": "Shop Our Collection",
         "css_class": "",
         "mobile_layout": "tiles",
         "top_padding": "0",
-        "bottom_padding": "40",
+        "bottom_padding": "0",
         "columns_range": 5
       }
     },
-    "home_message_4T7nip": {
+    "home_message_EUaJhz": {
       "type": "home-message",
       "blocks": {
-        "rich_text_rRjzVr": {
+        "rich_text_gAaifH": {
           "type": "rich-text",
           "settings": {
             "rich_text": ""
@@ -285,7 +286,7 @@
         }
       },
       "block_order": [
-        "rich_text_rRjzVr"
+        "rich_text_gAaifH"
       ],
       "custom_css": [],
       "name": "Rich text",
@@ -322,7 +323,7 @@
     "v_grid_pFxBLk",
     "v_home_slideshow_nKq3G9",
     "v_home_collections_F4AJx3",
-    "home_message_4T7nip",
+    "home_message_EUaJhz",
     "1787583460df67f7bf"
   ]
 }
