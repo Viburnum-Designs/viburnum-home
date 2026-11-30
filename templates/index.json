@@ -49,77 +49,6 @@
         "view_more_image": "shopify://shop_images/holiday-collection--mobile.webp"
       }
     },
-    "v_home_collections_F4AJx3": {
-      "type": "v-home-collections",
-      "blocks": {
-        "collection_AyxwAF": {
-          "type": "collection",
-          "settings": {
-            "collection": "signature-moss",
-            "collection_custom_image": "shopify://shop_images/signature-moss.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_rpcktw": {
-          "type": "collection",
-          "settings": {
-            "collection": "faux-trees-and-plants",
-            "collection_custom_image": "shopify://shop_images/faux-trees-and-plants.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_gW6jDp": {
-          "type": "collection",
-          "settings": {
-            "collection": "signature-designs",
-            "collection_custom_image": "shopify://shop_images/signature-designs-collection.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_ky7WMK": {
-          "type": "collection",
-          "settings": {
-            "collection": "stems-and-branches",
-            "collection_custom_image": "shopify://shop_images/faux-floral.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_CDzJA6": {
-          "type": "collection",
-          "settings": {
-            "collection": "home-decor",
-            "collection_custom_image": "shopify://shop_images/home-decor.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        }
-      },
-      "block_order": [
-        "collection_AyxwAF",
-        "collection_rpcktw",
-        "collection_gW6jDp",
-        "collection_ky7WMK",
-        "collection_CDzJA6"
-      ],
-      "name": "V Collection list",
-      "settings": {
-        "title": "Shop Our Collection",
-        "css_class": "",
-        "mobile_layout": "tiles",
-        "top_padding": "0",
-        "bottom_padding": "0",
-        "columns_range": 5
-      }
-    },
     "v_grid_BUc7Tt": {
       "type": "v-grid",
       "blocks": {
@@ -274,6 +203,77 @@
         "autoplay-hover-pause": false
       }
     },
+    "v_home_collections_F4AJx3": {
+      "type": "v-home-collections",
+      "blocks": {
+        "collection_AyxwAF": {
+          "type": "collection",
+          "settings": {
+            "collection": "signature-moss",
+            "collection_custom_image": "shopify://shop_images/signature-moss.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_rpcktw": {
+          "type": "collection",
+          "settings": {
+            "collection": "faux-trees-and-plants",
+            "collection_custom_image": "shopify://shop_images/faux-trees-and-plants.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_gW6jDp": {
+          "type": "collection",
+          "settings": {
+            "collection": "signature-designs",
+            "collection_custom_image": "shopify://shop_images/signature-designs-collection.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_ky7WMK": {
+          "type": "collection",
+          "settings": {
+            "collection": "stems-and-branches",
+            "collection_custom_image": "shopify://shop_images/faux-floral.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_CDzJA6": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-decor",
+            "collection_custom_image": "shopify://shop_images/home-decor.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_AyxwAF",
+        "collection_rpcktw",
+        "collection_gW6jDp",
+        "collection_ky7WMK",
+        "collection_CDzJA6"
+      ],
+      "name": "V Collection list",
+      "settings": {
+        "title": "Shop Our Collection",
+        "css_class": "",
+        "mobile_layout": "tiles",
+        "top_padding": "0",
+        "bottom_padding": "40",
+        "columns_range": 5
+      }
+    },
     "home_message_4T7nip": {
       "type": "home-message",
       "blocks": {
@@ -287,6 +287,7 @@
       "block_order": [
         "rich_text_rRjzVr"
       ],
+      "custom_css": [],
       "name": "Rich text",
       "settings": {
         "section_css_class": "instagram-heading",
