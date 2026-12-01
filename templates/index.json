@@ -26,8 +26,8 @@
         "text": "",
         "content_position": "center-center",
         "color": "#ffffff",
-        "overlay_background": "#683a05",
-        "overlay_opacity": 10,
+        "overlay_background": "#FFFFFF",
+        "overlay_opacity": 0,
         "link": "shopify://collections/holiday-collection",
         "button_text": "Explore"
       }
