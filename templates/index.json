@@ -14,118 +14,39 @@
       "disabled": true,
       "settings": {}
     },
-    "v_home_slideshow_nKq3G9": {
-      "type": "v-home-slideshow",
-      "blocks": {
-        "slide_DAiX6d": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/slider-banner-1__v4.webp",
-            "content_bg": "#474d48",
-            "content-alignment": "left",
-            "overlay-color": "#ffffff",
-            "title": "Artistry In Full Bloom",
-            "subheading": "Sculptural, premium faux greenery crafted to complement modern luxury living spaces.",
-            "cta": "Shop Decor",
-            "url": "shopify://collections/home-decor"
-          }
-        },
-        "slide_HktfCb": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/slider-banner-2__v4.webp",
-            "content_bg": "#474d48",
-            "content-alignment": "center",
-            "overlay-color": "#ffffff",
-            "title": "Modern Living Greenery",
-            "subheading": "Elevate your space with timeless, hand-crafted botanical art.",
-            "cta": "Shop Signature Moss",
-            "url": "shopify://collections/signature-moss"
-          }
-        }
-      },
-      "block_order": [
-        "slide_DAiX6d",
-        "slide_HktfCb"
-      ],
-      "name": "V Slideshow",
+    "v_page_banner_NUKAfQ": {
+      "type": "v-page-banner",
+      "name": "V Page Banner",
       "settings": {
-        "layout": "full-width",
-        "controls-color": "#ffffff",
-        "autoplay": false,
-        "autoplay_delay": 3,
-        "autoplay-hover-pause": false
+        "image": "shopify://shop_images/holiday-collection--desktop__v2.webp",
+        "image_mobile": "shopify://shop_images/holiday-collection--mobile__v2.webp",
+        "title": "Our Winter Collection",
+        "title_bottom_margin": "0",
+        "title_mobile_bottom_margin": "0",
+        "text": "",
+        "content_position": "center-center",
+        "color": "#ffffff",
+        "overlay_background": "#683a05",
+        "overlay_opacity": 10,
+        "link": "shopify://collections/holiday-collection",
+        "button_text": "Explore"
       }
     },
-    "v_home_collections_F4AJx3": {
-      "type": "v-home-collections",
-      "blocks": {
-        "collection_AyxwAF": {
-          "type": "collection",
-          "settings": {
-            "collection": "signature-moss",
-            "collection_custom_image": "shopify://shop_images/signature-moss.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_rpcktw": {
-          "type": "collection",
-          "settings": {
-            "collection": "faux-trees-and-plants",
-            "collection_custom_image": "shopify://shop_images/faux-trees-and-plants.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_gW6jDp": {
-          "type": "collection",
-          "settings": {
-            "collection": "signature-designs",
-            "collection_custom_image": "shopify://shop_images/signature-designs-collection.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_ky7WMK": {
-          "type": "collection",
-          "settings": {
-            "collection": "stems-and-branches",
-            "collection_custom_image": "shopify://shop_images/faux-floral.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        },
-        "collection_CDzJA6": {
-          "type": "collection",
-          "settings": {
-            "collection": "home-decor",
-            "collection_custom_image": "shopify://shop_images/home-decor.webp",
-            "overlay-color": "black",
-            "subheading": "",
-            "description": ""
-          }
-        }
-      },
-      "block_order": [
-        "collection_AyxwAF",
-        "collection_rpcktw",
-        "collection_gW6jDp",
-        "collection_ky7WMK",
-        "collection_CDzJA6"
-      ],
-      "name": "V Collection list",
+    "v_featured_collection_carousel_myXTbe": {
+      "type": "v-featured-collection-carousel",
+      "name": "V Featured Collection Carousel",
       "settings": {
-        "title": "Shop Our Collection",
-        "css_class": "",
-        "mobile_layout": "tiles",
+        "title": "Holiday Exclusives",
         "top_padding": "0",
-        "bottom_padding": "0",
-        "columns_range": 5
+        "bottom_padding": "max",
+        "collection": "holiday-collection",
+        "controls-color": "#000000",
+        "autoplay": false,
+        "autoplay_delay": 3,
+        "autoplay-hover-pause": false,
+        "product-columns": 4,
+        "product-limit": 6,
+        "view_more_image": "shopify://shop_images/holiday-collection--mobile.webp"
       }
     },
     "v_grid_BUc7Tt": {
@@ -239,44 +160,125 @@
         "reverse-on-mobile": false
       }
     },
-    "v_page_banner_NUKAfQ": {
-      "type": "v-page-banner",
-      "name": "V Page Banner",
+    "v_home_slideshow_nKq3G9": {
+      "type": "v-home-slideshow",
+      "blocks": {
+        "slide_DAiX6d": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slider-banner-1__v4.webp",
+            "content_bg": "#474d48",
+            "content-alignment": "left",
+            "overlay-color": "#ffffff",
+            "title": "Artistry In Full Bloom",
+            "subheading": "Sculptural, premium faux greenery crafted to complement modern luxury living spaces.",
+            "cta": "Shop Decor",
+            "url": "shopify://collections/home-decor"
+          }
+        },
+        "slide_HktfCb": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slider-banner-2__v4.webp",
+            "content_bg": "#474d48",
+            "content-alignment": "center",
+            "overlay-color": "#ffffff",
+            "title": "Modern Living Greenery",
+            "subheading": "Elevate your space with timeless, hand-crafted botanical art.",
+            "cta": "Shop Signature Moss",
+            "url": "shopify://collections/signature-moss"
+          }
+        }
+      },
+      "block_order": [
+        "slide_DAiX6d",
+        "slide_HktfCb"
+      ],
+      "name": "V Slideshow",
       "settings": {
-        "image": "shopify://shop_images/fall-collection-banner__desktop__v2.webp",
-        "image_mobile": "shopify://shop_images/fall-arrivals__v3.webp",
-        "title": "Our Fall Collection",
-        "title_bottom_margin": "0",
-        "title_mobile_bottom_margin": "0",
-        "text": "",
-        "content_position": "center-center",
-        "color": "#ffffff",
-        "overlay_background": "#683a05",
-        "overlay_opacity": 10,
-        "link": "shopify://collections/fall-collection",
-        "button_text": "Explore"
-      }
-    },
-    "v_featured_collection_carousel_myXTbe": {
-      "type": "v-featured-collection-carousel",
-      "name": "V Featured Collection Carousel",
-      "settings": {
-        "title": "Fall New Arrivals",
-        "top_padding": "0",
-        "bottom_padding": "max",
-        "collection": "fall-collection",
-        "controls-color": "#000000",
+        "layout": "full-width",
+        "controls-color": "#ffffff",
         "autoplay": false,
         "autoplay_delay": 3,
-        "autoplay-hover-pause": false,
-        "product-columns": 4,
-        "product-limit": 6
+        "autoplay-hover-pause": false
       }
     },
-    "home_message_4T7nip": {
+    "v_home_collections_F4AJx3": {
+      "type": "v-home-collections",
+      "blocks": {
+        "collection_AyxwAF": {
+          "type": "collection",
+          "settings": {
+            "collection": "signature-moss",
+            "collection_custom_image": "shopify://shop_images/signature-moss.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_rpcktw": {
+          "type": "collection",
+          "settings": {
+            "collection": "faux-trees-and-plants",
+            "collection_custom_image": "shopify://shop_images/faux-trees-and-plants.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_gW6jDp": {
+          "type": "collection",
+          "settings": {
+            "collection": "signature-designs",
+            "collection_custom_image": "shopify://shop_images/signature-designs-collection.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_ky7WMK": {
+          "type": "collection",
+          "settings": {
+            "collection": "stems-and-branches",
+            "collection_custom_image": "shopify://shop_images/faux-floral.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        },
+        "collection_CDzJA6": {
+          "type": "collection",
+          "settings": {
+            "collection": "home-decor",
+            "collection_custom_image": "shopify://shop_images/home-decor.webp",
+            "overlay-color": "black",
+            "subheading": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_AyxwAF",
+        "collection_rpcktw",
+        "collection_gW6jDp",
+        "collection_ky7WMK",
+        "collection_CDzJA6"
+      ],
+      "custom_css": [],
+      "name": "V Collection list",
+      "settings": {
+        "title": "Shop Our Collection",
+        "css_class": "",
+        "mobile_layout": "tiles",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "columns_range": 5
+      }
+    },
+    "home_message_ckncjg": {
       "type": "home-message",
       "blocks": {
-        "rich_text_rRjzVr": {
+        "rich_text_e6tFQY": {
           "type": "rich-text",
           "settings": {
             "rich_text": ""
@@ -284,7 +286,10 @@
         }
       },
       "block_order": [
-        "rich_text_rRjzVr"
+        "rich_text_e6tFQY"
+      ],
+      "custom_css": [
+        "h2{margin-top: 40px;}"
       ],
       "name": "Rich text",
       "settings": {
@@ -314,13 +319,13 @@
   },
   "order": [
     "main",
-    "v_home_slideshow_nKq3G9",
-    "v_home_collections_F4AJx3",
-    "v_grid_BUc7Tt",
-    "v_grid_pFxBLk",
     "v_page_banner_NUKAfQ",
     "v_featured_collection_carousel_myXTbe",
-    "home_message_4T7nip",
+    "v_grid_BUc7Tt",
+    "v_grid_pFxBLk",
+    "v_home_slideshow_nKq3G9",
+    "v_home_collections_F4AJx3",
+    "home_message_ckncjg",
     "1787583460df67f7bf"
   ]
 }
