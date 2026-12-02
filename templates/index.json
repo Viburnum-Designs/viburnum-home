@@ -18,7 +18,7 @@
       "type": "v-page-banner",
       "name": "V Page Banner",
       "settings": {
-        "image": "shopify://shop_images/holiday-collection--desktop__v2.webp",
+        "image": "shopify://shop_images/holiday-collection--desktop__v4.webp",
         "image_mobile": "shopify://shop_images/holiday-collection--mobile__v2.webp",
         "title": "Our Winter Collection",
         "title_bottom_margin": "0",
@@ -26,8 +26,8 @@
         "text": "",
         "content_position": "center-center",
         "color": "#ffffff",
-        "overlay_background": "#683a05",
-        "overlay_opacity": 10,
+        "overlay_background": "#FFFFFF",
+        "overlay_opacity": 0,
         "link": "shopify://collections/holiday-collection",
         "button_text": "Explore"
       }
@@ -289,7 +289,7 @@
         "rich_text_e6tFQY"
       ],
       "custom_css": [
-        "h2{margin-top: 40px;}"
+        "h2 {margin-top: 40px;}"
       ],
       "name": "Rich text",
       "settings": {
