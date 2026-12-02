@@ -579,8 +579,7 @@ a[href^="mailto:"]::before {
   justify-items: center;
 }
 
-.mini-cart-footer :where(.button, form){ 
-  border: none; 
+.mini-cart-footer :where(.button, form){  
   display: block;
   width: 100%;
   padding-inline: 0;
@@ -588,6 +587,7 @@ a[href^="mailto:"]::before {
 }
 
 .mini-cart-footer .button.secondary{
+  border: none; 
   text-decoration: underline;
   &:hover{
     text-decoration: none;
