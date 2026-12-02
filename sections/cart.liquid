@@ -76,7 +76,6 @@
   }
 
   .page-title{
-    text-align: left;
     padding-left: 0;
     padding-bottom: 0;
   }
@@ -129,11 +128,20 @@
   data-section-id="{{ section.id }}"
   data-section-type="cart"
 >
+  {%- liquid
+    assign align_class = ''
+    if cart.item_count == 0
+      assign align_class = '__text-center'
+    endif
+  -%}
+
   <div class="cart-heading__section __container __container-bleed">
-    <h1 class="  __h1 page-title">{{ 'cart.general.header' | t }}</h1>
-    <p>
-      Not quite ready to check out? <a href="https://www.viburnumhome.com/">Continue Shopping</a>.<br>
-      Please note: Taxes and <a href="/pages/shipping">shipping</a> calculated at checkout.
+    <h1 class="__h1 page-title {{ align_class }}">
+      {{ 'cart.general.header' | t }}
+    </h1>
+    <p class="{{ align_class }}">
+      Not quite ready to check out? <a href="{{ routes.root_url }}">Continue shopping</a>.<br>
+      Please note: Taxes and <a href="{{ pages.shipping.url }}">shipping</a> calculated at checkout.
     </p>
   </div>
 

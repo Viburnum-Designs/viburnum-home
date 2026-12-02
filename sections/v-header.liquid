@@ -96,17 +96,125 @@
         {% endif %}
 
         <div class="mini-cart-wrapper">
-          <a class="cart-count" href="{{ routes.cart_url }}" data-cart-count>
+          <button
+            type="button"
+            class="cart-count js--open-cartwrapper-btn"
+            href="{{ routes.cart_url }}"
+            data-cart-count
+            aria-label="Open Mini cart"
+          >
             {% render 'icons', id: 'v-cart' %}
             <span class="cart-count-text __screen-reader">{{ 'layout.header.cart' | t }}</span>
             <span class="cart-bubble"
               ><span class="cart-count-number">{{ cart.item_count }}</span></span
             >
-          </a>
-          {% render 'mini-cart' %}
+          </button>
+          <section class="mini-cart--panel">
+            {% render 'mini-cart' %}
+          </section>
         </div>
       </div>
     </section>
+
+    <style>
+      .mini-cart {
+        display: block;
+        position: static;
+        height: 100%;
+        width: 350px;
+        margin-left: auto;
+        margin-right: -350px;
+        transition: margin-right 0.25s 0.25s;
+      }
+      .mini-cart--panel {
+        display: block;
+        position: fixed;
+        top: 100vh;
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+
+      .cart-count {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+      }
+      .mini-cart--panel.open-cart {
+        --page-overlay: rgba(0, 0, 0, 0.4);
+        display: block;
+        z-index: 100;
+        width: 100vw;
+        height: 100vh;
+        left: 0;
+        top: 0;
+        background-color: var(--page-overlay);
+        transition: opacity 0.25s;
+        opacity: 1;
+      }
+
+      .mini-cart--panel.open-cart .mini-cart {
+        margin-right: 0;
+        transition: margin-right 0.25s 0.25s;
+      }
+
+      .close-cart-btn {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        width: 48px;
+        height: 48px;
+      }
+      .__close-icon {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .__close-icon:before {
+        display: block;
+        content: '+';
+        transform: rotate(45deg);
+        color: #fff;
+        font-size: 40px;
+        color: var(--color);
+        margin-top: -8px;
+      }
+    </style>
+
+    <script>
+      const openCartBtn = document.querySelector('.js--open-cartwrapper-btn');
+      const closeCartBtn = document.querySelector('.js--close-cartwrapper-btn');
+      const cartPanel = document.querySelector('.mini-cart--panel ');
+
+      const openCart = () => {
+        document.body.classList.add('__no-y-scroll');
+        cartPanel.classList.add('open-cart');
+        openCartBtn.setAttribute('aria-expanded', 'true');
+        closeCartBtn.focus();
+      };
+
+      const closeCart = () => {
+        document.body.classList.remove('__no-y-scroll');
+        cartPanel.classList.remove('open-cart');
+        openCartBtn.setAttribute('aria-expanded', 'false');
+        openCartBtn.focus();
+      };
+
+      openCartBtn.addEventListener('click', openCart);
+      closeCartBtn.addEventListener('click', closeCart);
+
+      // Close when clicking the overlay, but not the drawer itself
+      cartPanel.addEventListener('click', (e) => {
+        if (e.target === cartPanel) closeCart();
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cartPanel.classList.contains('open-cart')) closeCart();
+      });
+    </script>
 
     <section class="nav-section">
       <div class="mobile-navbar__wrapper">
