@@ -11,8 +11,13 @@
 {%- endcapture -%}
 
 <div class="mini-cart {% if cart.item_count == 0 %}empty{% endif %}">
-  <div class="arrow"></div>
-
+  {% comment %} <div class="arrow"></div> {% endcomment %}
+  <div class="mini-cart__header">
+    <button type="button" class="close-cart-btn js--close-cartwrapper-btn" aria-label="Close cart">
+      <span class="__close-icon" aria-hidden="true"></span>
+    </button>
+    <h2 class="mini-cart__header__h2">Your Cart</h2>
+  </div>
   <div class="mini-cart-item-wrapper">
     {% for item in cart.items %}
       {%- assign item_has_discounts = false -%}
@@ -26,22 +31,20 @@
         data-url="{{ item.url }}"
         data-title="{{ item.product.title | escape }}"
       >
-
         <figure class="mini-cart-item-image">
           <a href="{{ item.url }}">
-            {%
-              render 'rimg',
-              img: item.image,
-              size: '100x100'
-            %}
+            {% render 'rimg', img: item.image, size: '100x100' %}
           </a>
         </figure>
 
         <div class="mini-cart-item-details">
-          <p class="mini-cart-item-quantity">{{ 'layout.mini_cart.quantity' | t }}: <span>{{ item.quantity }}</span></p>
+          <p class="mini-cart-item-quantity">
+            {{ 'layout.mini_cart.quantity' | t }}: <span>{{ item.quantity }}</span>
+          </p>
           <p class="mini-cart-item-title">
             <a href="{{ item.url }}">
-              {{ item.product.title }} {% unless item.variant.title == 'Default Title' %}({{ item.variant.title }}){% endunless %}
+              {{ item.product.title }}
+              {% unless item.variant.title == 'Default Title' %}({{ item.variant.title }}){% endunless %}
             </a>
           </p>
 
@@ -65,9 +68,9 @@
           {% endif %}
 
           {%- if item_has_discounts -%}
-          <s class="original-price">
-            <span class="money">{{ item.original_price | money }}</span>
-          </s>
+            <s class="original-price">
+              <span class="money">{{ item.original_price | money }}</span>
+            </s>
           {%- endif -%}
           <p class="mini-cart-item-price">
             <span class="final-price money">{{ item.final_price | money }}</span>
@@ -82,14 +85,13 @@
               @param tax_text
                 String containing 'tax included' text
             {% endcomment %}
-            
+
             {% capture total_quantity %}
               <span class="product-price__unit-price-total-quantity" data-unit-price-quantity>
                 {{ variant_for_unit_price.unit_price_measurement.quantity_value }}{{ variant_for_unit_price.unit_price_measurement.quantity_unit }}
               </span>
             {% endcapture %}
-            
-            
+
             {% capture unit_price %}
               <span class="product-price__unit-price-amount money" data-unit-price-amount>
                 {{ variant_for_unit_price.unit_price | money }}
@@ -103,7 +105,7 @@
                 {{ variant_for_unit_price.unit_price_measurement.reference_unit }}
               </span>
             {% endcapture %}
-            
+
             <div
               class="
                 product-price__unit-price
@@ -111,12 +113,15 @@
               "
               data-unit-price
             >
-              {{ 'products.product.price_per_unit_html' | t: total_quantity: total_quantity, unit_price: unit_price, unit_measure: unit_measure | strip_newlines }}
+              {{
+                'products.product.price_per_unit_html'
+                | t: total_quantity: total_quantity, unit_price: unit_price, unit_measure: unit_measure
+                | strip_newlines
+              }}
             </div>
-            
+
             {% assign variant_for_unit_price = blank %}
             {% comment %}Inject unit-price end{% endcomment %}
-
           {% endif %}
 
           {%- if item_has_discounts -%}
@@ -145,13 +150,13 @@
           </span>
         </span>
       {%- endfor -%}
-        <span class="subtotal-row">
-          <span class="cart-subtotal cart-subtotal-group">{{ 'general.general.subtotal' | t }}</span>
-          <span class="money cart-subtotal-group price" data-total-price>{{ cart.total_price | money }}</span>
-        </span>
-        <span class="subtotal-row">
-          <p class="mini-cart__taxes-shipping-text">{{ taxes_shipping_checkout }}</p>
-        </span>
+      <span class="subtotal-row">
+        <span class="cart-subtotal cart-subtotal-group">{{ 'general.general.subtotal' | t }}</span>
+        <span class="money cart-subtotal-group price" data-total-price>{{ cart.total_price | money }}</span>
+      </span>
+      <span class="subtotal-row">
+        <p class="mini-cart__taxes-shipping-text">{{ taxes_shipping_checkout }}</p>
+      </span>
     </article>
   </div>
 
@@ -162,18 +167,15 @@
       method="POST"
     >
       <button
-        class="button mini-cart-checkout-button"
+        class="button mini-cart-checkout-button __cta--black"
         type="submit"
         name="checkout"
       >
         {% if section.settings.enable_checkout_lock_icon %}
-          {% render 'icons',
-            id: 'checkout-lock',
-          %}
+          {% render 'icons', id: 'checkout-lock' %}
         {% endif %}
         <span>{{ 'layout.mini_cart.checkout' | t }}</span>
       </button>
     </form>
   </div>
-
 </div>
