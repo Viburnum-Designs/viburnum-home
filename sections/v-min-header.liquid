@@ -1,0 +1,67 @@
+<style>
+  .v--min-header {
+    padding: var(--min-spacing);
+  }
+  .v--min-header-grid {
+    display: grid;
+    grid-template-columns: 300px 300px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .v--min-header-grid__grid-item__cta {
+    display: flex;
+    justify-content: end;
+  }
+</style>
+
+<section data-section-header>
+  <header
+    class="v--min-header"
+    role="banner"
+    data-header-main
+  >
+    <section class="__container   __container-bleed v--min-header-grid">
+      <div class="v--min-header-grid__grid-item__logo">
+        <a href="/" class="v--min-header-grid__grid-item__logo__link">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0599/9837/1980/files/viburnum-curated-home-logo.svg?v=1790364769"
+            alt="{{shop.name}}"
+            width="300px"
+            height="59px"
+            class="header-logo__svg"
+          >
+        </a>
+      </div>
+
+      <div class="v--min-header-grid__grid-item__cta">
+        <button class="__cta __cta--black">Add To Cart</button>
+      </div>
+    </section>
+  </header>
+</section>
+
+{% schema %}
+{
+  "name": "V Min Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "VIBURNUM HOME"
+    }
+  ],
+  "presets": [
+    {
+      "name": "V Min Header",
+      "category": "Viburnum Sections"
+    }
+  ]
+}
+{% endschema %}
