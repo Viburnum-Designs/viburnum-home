@@ -151,8 +151,9 @@ Pages
 
 .__cta--black{
   background-color: var(--charcoal); 
-  color: #fff;
+  color: #fff; 
   border: 1px solid var(--charcoal);
+  border-radius: var(--btn-radius);
   &:hover{
     background-color: #fff; 
     color: var(--charcoal);
