@@ -43,16 +43,74 @@
       "name": "V Product Banner",
       "settings": {
         "image": "{{ product.metafields.custom.desktop_banner.value }}",
-        "title": "Page Banner",
+        "title": "Page Banner{{ product.metafields.custom.banner_headline.value }}",
         "title_bottom_margin": "0",
         "title_mobile_bottom_margin": "0",
-        "text": "<p>Say a bit about your brand, a specific product, or promotion.</p>",
+        "text": "<p>{{ product.metafields.custom.banner_tagline | metafield_tag }}</p>",
         "content_position": "center-center",
         "color": "#333333",
         "overlay_background": "#000000",
         "overlay_opacity": 0,
         "link": "",
         "button_text": "Button"
+      }
+    },
+    "v_grid_TBbrrw": {
+      "type": "v-grid",
+      "blocks": {
+        "feature_card_y6HWxB": {
+          "type": "feature_card",
+          "settings": {
+            "image": "{{ product.metafields.custom.details_image.value }}",
+            "feature_card_heading": "",
+            "feature_card_text": "<p>{{ product.metafields.custom.details_image_description | metafield_tag }}</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_EPkbjq": {
+          "type": "feature_card",
+          "settings": {
+            "image": "{{ product.metafields.custom.details_image_2.value }}",
+            "feature_card_heading": "",
+            "feature_card_text": "<p>{{ product.metafields.custom.details_image_2_description | metafield_tag }}</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "product_details_EUy3Pq": {
+          "type": "product_details",
+          "settings": {
+            "materials": "",
+            "care": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_y6HWxB",
+        "feature_card_EPkbjq",
+        "product_details_EUy3Pq"
+      ],
+      "name": "V Grid",
+      "settings": {
+        "section_css_class": "details-section",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "layout": "full-width",
+        "bleed": true,
+        "detect_when_in_view": false,
+        "column-gap": "20px",
+        "row-gap": "0",
+        "text_alignment": "left",
+        "align_items": "stretch",
+        "justify_items": "center",
+        "section_heading": "",
+        "columns_desktop": "3",
+        "custom-breakpoint": "767",
+        "columns_mobile": "3",
+        "reverse-on-mobile": false
       }
     },
     "main": {
@@ -81,6 +139,7 @@
         "form",
         "description"
       ],
+      "disabled": true,
       "settings": {
         "enable_cart_redirection": false,
         "show_payment_button": true,
@@ -98,10 +157,10 @@
         "related_products_position_right": false
       }
     },
-    "v_grid_TBbrrw": {
+    "v_grid_4LBidd": {
       "type": "v-grid",
       "blocks": {
-        "feature_card_y6HWxB": {
+        "feature_card_DwVny8": {
           "type": "feature_card",
           "settings": {
             "feature_card_heading": "Real people, real help",
@@ -111,7 +170,7 @@
             "link_whole_feature_card": false
           }
         },
-        "feature_card_EPkbjq": {
+        "feature_card_V4bccG": {
           "type": "feature_card",
           "settings": {
             "feature_card_heading": "Two New Jersey shops",
@@ -121,7 +180,7 @@
             "link_whole_feature_card": false
           }
         },
-        "feature_card_YicgWP": {
+        "feature_card_jXBf9m": {
           "type": "feature_card",
           "settings": {
             "feature_card_heading": "In-store pickup",
@@ -133,13 +192,13 @@
         }
       },
       "block_order": [
-        "feature_card_y6HWxB",
-        "feature_card_EPkbjq",
-        "feature_card_YicgWP"
+        "feature_card_DwVny8",
+        "feature_card_V4bccG",
+        "feature_card_jXBf9m"
       ],
       "name": "V Grid",
       "settings": {
-        "section_css_class": "",
+        "section_css_class": "how-to-get-section __white-bg",
         "top_padding": "0",
         "bottom_padding": "0",
         "layout": "full-width",
@@ -162,8 +221,9 @@
     "v_min_header_Fycizt",
     "v_file_loader_AE9pKf",
     "v_product_banner_7mbbJn",
+    "v_grid_TBbrrw",
     "main",
     "recommendations",
-    "v_grid_TBbrrw"
+    "v_grid_4LBidd"
   ]
 }
