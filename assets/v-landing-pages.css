@@ -1,8 +1,7 @@
-body *{
-  outline: 1px solid #f00;
-}
+ 
 
-#shopify-section-v-header{
+#shopify-section-v-header, 
+.shopify-section-group-footer-group{
   display: none;
 }
 
@@ -22,12 +21,13 @@ body *{
 
 .v-page-banner__heading.__h1 {
   letter-spacing: .2em;
-  font-size: 2em; 
-   @media screen and (max-width: 767px){ margin-top: 50px; }
+  font-size: 40px; 
+  max-width: 12em;
+  @media screen and (max-width: 767px){ margin-top: 50px; }
 }
 
 .v-page-banner__section__txt p{
-  font-size: 1em;
+  font-size: 20px; 
   font-weight: 400;
   line-height: 1.25;
   max-width: 20em;
@@ -39,12 +39,14 @@ body *{
 
 .shop-studio-grid p{
   font-family: var(--heading-font);
-  font-size: 24px;
+  font-size: 16px;
   margin-top: var(--min-spacing);
   margin-bottom: 0;
 }
 
-
+.lp-atb__button{
+  font-size: 16px;
+}
  
 
 .pxs-image-with-text-wrapper{
@@ -81,4 +83,40 @@ body *{
 .home-message{
   margin: 0;
   margin-inline: auto;
+}
+
+.v-page-banner__content{
+  margin-top: 30px;
+}
+
+.how-to-get-section{
+  .feature-card__heading{
+    padding-block: 0;
+    padding-top: 40px; 
+  }
+  .feature-card__text p{
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-bottom: 40px;
+  }
+}
+
+.details-section{
+  margin-top: var(--max-spacing);
+  margin-bottom: var(--max-spacing);
+  .v-grid{ gap: var(--max-spacing); }
+
+  /* .lp-product-details__item:first-child{
+    margin-top: var(--min-spacing);
+    outline: 1px solid #f00;
+  } */
+  .lp-product-details__item{
+    border-bottom: 1px solid #ccc;
+    padding-bottom: var(--min-spacing);
+    margin-bottom: var(--min-spacing);
+  }
+  .lp-product-details__item:first-child{
+    margin-top: var(--min-spacing);
+    border:1px solid #f00;
+  }
 }

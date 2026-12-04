@@ -1,5 +1,5 @@
 {% assign use_masonry = false %}
-{% assign link_to = link_to | default: nil %}
+{% assign link_to = link_to | default: null %}
 
 <script type="application/json" data-images>
   {% assign product_images = product.media | where: 'media_type', 'image'  %}
@@ -22,7 +22,6 @@
   }
 </script>
 
-{% assign product_id = product.id %}
 {% assign selected_variant = product.selected_or_first_available_variant %}
 
 {% if collection == null or collection.handle == 'frontpage' or collection.handle == 'all' %}
@@ -59,39 +58,36 @@
   {% elsif images_layout == 'list' %}
     data-images-list-view
   {% elsif images_layout == 'masonry' %}
-  {% assign use_masonry = true %}
+    {% assign use_masonry = true %}
     data-product-masonry
   {% endif %}
 >
-  {%
-    render 'product-gallery',
+  {% render 'product-gallery',
     images_layout: images_layout,
     use_masonry: use_masonry,
     product: product,
     selected_media: selected_media,
-    enable_zoom: enable_zoom,
+    enable_zoom: enable_zoom
   %}
 
   <div class="product-details-wrapper">
     <div class="product-details">
       {% if product != blank %}
         {% form 'product', product, data-product-form: '' %}
-          {%
-            render 'product-form-content',
+          {% render 'product-form-content',
             product: product,
             form: form,
             show_social_media_icons: show_social_media_icons,
-            show_payment_button: show_payment_button,
+            show_payment_button: show_payment_button
           %}
         {% endform %}
       {% else %}
         <div data-product-form>
-          {%
-            render 'product-form-content',
-            product: nil,
-            form: nil,
+          {% render 'product-form-content',
+            product: null,
+            form: null,
             show_social_media_icons: show_social_media_icons,
-            show_payment_button: show_payment_button,
+            show_payment_button: show_payment_button
           %}
         </div>
       {% endif %}
