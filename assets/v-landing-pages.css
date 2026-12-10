@@ -102,8 +102,8 @@
 }
 
 .details-section{
-  margin-top: var(--max-spacing);
-  margin-bottom: var(--max-spacing);
+  /* margin-top: var(--max-spacing); */
+  /* margin-bottom: var(--max-spacing); */
   .v-grid{ gap: var(--max-spacing); }
 
   /* .lp-product-details__item:first-child{
@@ -119,4 +119,21 @@
     margin-top: var(--min-spacing);
     border:1px solid #f00;
   }
+}
+
+.product-features-section{
+  padding-block: 80px;
+  .__h1{
+    padding-block: 0; 
+  }
+}
+
+.how-to-get-section{
+
+  margin-block: 80px;
+}
+
+.lp-product-details h2{
+  font-family: var(--heading-font);
+  padding-bottom: var(--spacing);
 }

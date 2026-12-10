@@ -61,9 +61,8 @@
         "feature_card_y6HWxB": {
           "type": "feature_card",
           "settings": {
-            "image": "{{ product.metafields.custom.details_image.value }}",
-            "feature_card_heading": "",
-            "feature_card_text": "<p>{{ product.metafields.custom.details_image_description | metafield_tag }}</p>",
+            "feature_card_heading": "Always In Bloom",
+            "feature_card_text": "<p>Faux florals designed to provide lasting beauty with no maintenance required.</p>",
             "feature_card_url": "",
             "feature_card_button_text": "",
             "link_whole_feature_card": false
@@ -72,26 +71,87 @@
         "feature_card_EPkbjq": {
           "type": "feature_card",
           "settings": {
-            "image": "{{ product.metafields.custom.details_image_2.value }}",
-            "feature_card_heading": "",
-            "feature_card_text": "<p>{{ product.metafields.custom.details_image_2_description | metafield_tag }}</p>",
+            "feature_card_heading": "A Vase Worth Keeping",
+            "feature_card_text": "<p>The playful round blooms contrast with the intricate gingko vessel: fresh and artful at once.</p>",
             "feature_card_url": "",
             "feature_card_button_text": "",
             "link_whole_feature_card": false
           }
         },
-        "product_details_EUy3Pq": {
-          "type": "product_details",
+        "feature_card_CQwKYC": {
+          "type": "feature_card",
           "settings": {
-            "materials": "",
-            "care": ""
+            "feature_card_heading": "Made For Small Spaces",
+            "feature_card_text": "<p>A compact 7\" × 8\" piece for a nightstand, console, bookshelf or small side table.</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
           }
         }
       },
       "block_order": [
         "feature_card_y6HWxB",
         "feature_card_EPkbjq",
-        "product_details_EUy3Pq"
+        "feature_card_CQwKYC"
+      ],
+      "name": "V Grid",
+      "settings": {
+        "section_css_class": "product-features-section",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "layout": "full-width",
+        "bleed": true,
+        "detect_when_in_view": false,
+        "column-gap": "20px",
+        "row-gap": "0",
+        "text_alignment": "center",
+        "align_items": "stretch",
+        "justify_items": "center",
+        "section_heading": "",
+        "columns_desktop": "3",
+        "custom-breakpoint": "767",
+        "columns_mobile": "3",
+        "reverse-on-mobile": false
+      }
+    },
+    "v_grid_tGQCWJ": {
+      "type": "v-grid",
+      "blocks": {
+        "feature_card_jpyqGL": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_ymgAqE": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_acchkY": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_jpyqGL",
+        "feature_card_ymgAqE",
+        "feature_card_acchkY"
       ],
       "name": "V Grid",
       "settings": {
@@ -113,48 +173,62 @@
         "reverse-on-mobile": false
       }
     },
-    "main": {
-      "type": "product",
+    "v_grid_yerm4X": {
+      "type": "v-grid",
       "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {}
+        "feature_card_BkEJJJ": {
+          "type": "feature_card",
+          "settings": {
+            "image": "{{ product.metafields.custom.details_image.value }}",
+            "feature_card_heading": "",
+            "feature_card_text": "<p>{{ product.metafields.custom.details_image_description | metafield_tag }}</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
         },
-        "price": {
-          "type": "price",
-          "settings": {}
+        "feature_card_mNzbbt": {
+          "type": "feature_card",
+          "settings": {
+            "image": "{{ product.metafields.custom.details_image_2.value }}",
+            "feature_card_heading": "",
+            "feature_card_text": "<p>{{ product.metafields.custom.details_image_2_description | metafield_tag }}</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
         },
-        "form": {
-          "type": "form",
-          "settings": {}
-        },
-        "description": {
-          "type": "description",
-          "settings": {}
+        "product_details_ztBTG9": {
+          "type": "product_details",
+          "settings": {
+            "materials": "",
+            "care": ""
+          }
         }
       },
       "block_order": [
-        "title",
-        "price",
-        "form",
-        "description"
+        "feature_card_BkEJJJ",
+        "feature_card_mNzbbt",
+        "product_details_ztBTG9"
       ],
-      "disabled": true,
+      "name": "V Grid",
       "settings": {
-        "enable_cart_redirection": false,
-        "show_payment_button": true,
-        "images_layout": "slideshow",
-        "enable_zoom": false,
-        "enable_video_autoplay": false,
-        "enable_video_looping": false
-      }
-    },
-    "recommendations": {
-      "type": "static-product-recommendations",
-      "settings": {
-        "show_product_recommendations": true,
-        "product_recommendations_heading": "You may also like",
-        "related_products_position_right": false
+        "section_css_class": "details-section",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "layout": "full-width",
+        "bleed": true,
+        "detect_when_in_view": false,
+        "column-gap": "20px",
+        "row-gap": "0",
+        "text_alignment": "left",
+        "align_items": "stretch",
+        "justify_items": "center",
+        "section_heading": "",
+        "columns_desktop": "3",
+        "custom-breakpoint": "767",
+        "columns_mobile": "3",
+        "reverse-on-mobile": false
       }
     },
     "v_grid_4LBidd": {
@@ -215,6 +289,49 @@
         "columns_mobile": "4",
         "reverse-on-mobile": false
       }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "form": {
+          "type": "form",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "form",
+        "description"
+      ],
+      "settings": {
+        "enable_cart_redirection": false,
+        "show_payment_button": true,
+        "images_layout": "slideshow",
+        "enable_zoom": false,
+        "enable_video_autoplay": false,
+        "enable_video_looping": false
+      }
+    },
+    "recommendations": {
+      "type": "static-product-recommendations",
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You may also like",
+        "related_products_position_right": false
+      }
     }
   },
   "order": [
@@ -222,8 +339,10 @@
     "v_file_loader_AE9pKf",
     "v_product_banner_7mbbJn",
     "v_grid_TBbrrw",
+    "v_grid_tGQCWJ",
+    "v_grid_yerm4X",
+    "v_grid_4LBidd",
     "main",
-    "recommendations",
-    "v_grid_4LBidd"
+    "recommendations"
   ]
 }
