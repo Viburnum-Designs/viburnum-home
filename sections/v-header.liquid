@@ -4,6 +4,11 @@
     role="banner"
     data-header-main
   >
+    {%- if section.settings.show_snow -%}
+      {%- unless section.settings.snow_homepage_only and template.name != 'index' -%}
+        {% render 'v-snowfall', count: section.settings.snow_count, color: section.settings.snow_color %}
+      {%- endunless -%}
+    {%- endif -%}
     <section class="secondary-nav-bar ">
       <nav class=" __container  __container-bleed">
         <ul class="secondary-nav-bar__menu">
@@ -487,6 +492,37 @@
       "id": "logo_text",
       "label": "Logo text",
       "default": "VIBURNUM HOME"
+    },
+    {
+      "type": "header",
+      "content": "Snowfall"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_snow",
+      "label": "Show falling snowflakes",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "snow_homepage_only",
+      "label": "Homepage only",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "snow_count",
+      "label": "Number of snowflakes",
+      "min": 5,
+      "max": 80,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "snow_color",
+      "label": "Snowflake color",
+      "default": "#b7c5cf"
     }
   ],
   "presets": [

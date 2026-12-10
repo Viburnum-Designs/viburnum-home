@@ -1,0 +1,25 @@
+{%- comment -%}
+  Renders one collapsible question/answer using the theme's collapsible-tab styles.
+
+  Accepts:
+  - question {String} - Question text (required, item is skipped when blank)
+  - answer {String} - Answer HTML, e.g. a richtext setting
+  - open {Boolean} - Expanded on load (optional)
+  - attributes {String} - Extra attributes, e.g. block.shopify_attributes (optional)
+
+  Usage:
+  {% render 'v-qa-block', question: block.settings.question, answer: block.settings.answer %}
+{%- endcomment -%}
+{%- if question != blank -%}
+  <details class="collapsible-tab v-qa-block"{% if open %} open{% endif %} {{ attributes }}>
+    <summary class="collapsible-tab__heading">
+      <span class="v-qa-block__question">{{ question | escape }}</span>
+      <span class="collapsible-tab__icon"></span>
+    </summary>
+    {%- if answer != blank -%}
+      <div class="collapsible-tab__text rte v-qa-block__answer">
+        {{ answer }}
+      </div>
+    {%- endif -%}
+  </details>
+{%- endif -%}

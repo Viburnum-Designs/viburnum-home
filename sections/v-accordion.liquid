@@ -1,0 +1,171 @@
+{% style %}
+  #shopify-section-{{ section.id }} .v-accordion__list {
+    max-width: {{ section.settings.max_width }}px;
+    margin-inline: auto;
+  }
+
+  #shopify-section-{{ section.id }} .v-accordion__text {
+    margin-bottom: var(--spacing);
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .v-qa-block summary {
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .v-qa-block + .v-qa-block {
+    margin-top: 0;
+    border-top: 0;
+  }
+{% endstyle %}
+
+<section class="v-accordion __container">
+  {% render 'v-spacing', size: section.settings.top_padding %}
+
+  {% if section.settings.section_heading != blank %}
+    <div class="title-wrapper">
+      <h2 class="section-title">
+        {{- section.settings.section_heading | escape -}}
+      </h2>
+    </div>
+  {% endif %}
+
+  <div class="v-accordion__list">
+    {% if section.settings.text != blank %}
+      <div class="v-accordion__text rte">
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+
+    {%- for block in section.blocks -%}
+      {% render 'v-qa-block',
+        question: block.settings.question,
+        answer: block.settings.answer,
+        open: block.settings.open,
+        attributes: block.shopify_attributes
+      %}
+    {%- endfor -%}
+  </div>
+
+  {% render 'v-spacing', size: section.settings.bottom_padding %}
+</section>
+
+{% schema %}
+{
+  "name": "V Accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Intro Text"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Width",
+      "min": 400,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "default": 800
+    },
+    {
+      "type": "select",
+      "id": "top_padding",
+      "label": "Top Padding",
+      "options": [
+        {
+          "value": "0",
+          "label": "None"
+        },
+        {
+          "value": "min",
+          "label": "Min Spacing"
+        },
+        {
+          "value": "med",
+          "label": "Medium Spacing"
+        },
+        {
+          "value": "max",
+          "label": "Maximum Spacing"
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "type": "select",
+      "id": "bottom_padding",
+      "label": "Bottom Padding",
+      "options": [
+        {
+          "value": "0",
+          "label": "None"
+        },
+        {
+          "value": "min",
+          "label": "Min Spacing"
+        },
+        {
+          "value": "med",
+          "label": "Medium Spacing"
+        },
+        {
+          "value": "max",
+          "label": "Maximum Spacing"
+        }
+      ],
+      "default": "0"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer to the question.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "V Accordion",
+      "category": "Viburnum Sections",
+      "blocks": [
+        {
+          "type": "qa"
+        },
+        {
+          "type": "qa"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

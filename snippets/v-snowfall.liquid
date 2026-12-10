@@ -1,0 +1,68 @@
+{%- comment -%}
+  Decorative falling-snowflake overlay. CSS only, no JS.
+  Fills the nearest positioned ancestor (give the parent position: relative).
+  Hidden for users who prefer reduced motion.
+
+  Accepts:
+  - count {Number} - Number of flakes (optional, default 24)
+  - color {String} - Flake color (optional, default #b7c5cf)
+
+  Usage:
+  {% render 'v-snowfall', count: 30, color: '#b7c5cf' %}
+{%- endcomment -%}
+{%- liquid
+  assign flake_count = count | default: 24 | at_most: 80
+  assign flake_color = color | default: '#b7c5cf'
+-%}
+<style>
+  .v-snowfall {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+  }
+
+  .v-snowfall__flake {
+    position: absolute;
+    top: -1.5em;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+    user-select: none;
+    animation-name: v-snowfall-fall, v-snowfall-sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, alternate;
+  }
+
+  @keyframes v-snowfall-fall {
+    from { translate: 0 0; rotate: 0deg; }
+    to { translate: 0 calc(100cqh + 3em); rotate: 360deg; }
+  }
+
+  @keyframes v-snowfall-sway {
+    from { transform: translateX(-15px); }
+    to { transform: translateX(15px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-snowfall { display: none; }
+  }
+</style>
+<div class="v-snowfall" aria-hidden="true" style="color: {{ flake_color }};">
+  {%- for i in (1..flake_count) -%}
+    {%- liquid
+      assign left = i | times: 37 | modulo: 100
+      assign size = i | times: 7 | modulo: 12 | plus: 8
+      assign fall = i | times: 13 | modulo: 9 | plus: 7
+      assign sway = i | times: 5 | modulo: 3 | plus: 2
+      assign delay = i | times: 17 | modulo: 15
+      assign opacity = i | times: 3 | modulo: 5 | plus: 5 | divided_by: 10.0
+    -%}
+    <span
+      class="v-snowfall__flake"
+      style="left: {{ left }}%; font-size: {{ size }}px; opacity: {{ opacity }}; animation-duration: {{ fall }}s, {{ sway }}s; animation-delay: -{{ delay }}s, -{{ delay }}s;"
+    >&#10052;&#xFE0E;</span>
+  {%- endfor -%}
+</div>

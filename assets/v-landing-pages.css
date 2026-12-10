@@ -87,6 +87,8 @@
 
 .v-page-banner__content{
   margin-top: 30px;
+  justify-content: center;
+  display: flex;
 }
 
 .how-to-get-section{
@@ -136,4 +138,13 @@
 .lp-product-details h2{
   font-family: var(--heading-font);
   padding-bottom: var(--spacing);
+}
+
+@media (width >= 770px) {
+    .product {
+        display: grid;
+        grid-template-columns: .5fr .5fr;
+        gap: var(--max-spacing);
+        outline: 1px solid 1px solid #f00;
+    }
 }
