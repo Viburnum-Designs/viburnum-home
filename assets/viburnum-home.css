@@ -777,7 +777,7 @@ a[href^="mailto:"]::before {
   }
 
   .main-nav-bar__links__menu { 
-    gap: var(--spacing);
+    gap: var(--min-spacing);
     margin-top: 0;
     margin-bottom: 0; 
     padding-block: var(--min-spacing);  
