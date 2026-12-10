@@ -157,7 +157,11 @@
       "v-header": {
         "type": "v-header",
         "settings": {
-          "logo_text": "VIBURNUM HOME"
+          "logo_text": "VIBURNUM HOME",
+          "show_snow": true,
+          "snow_homepage_only": true,
+          "snow_count": 30,
+          "snow_color": "#243644"
         }
       }
     },
