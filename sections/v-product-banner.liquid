@@ -32,9 +32,10 @@
     height: 100%;
     z-index: 1;
     display: flex;
-    justify-content: start;
+    justify-content: center;
+    justify-items: start;
     align-items: center;
-    text-align: left;
+    background-color: #ffffff66;
   }
 
   #shopify-section-{{ section.id }} .v-page-banner__heading{
@@ -49,10 +50,23 @@
   .v-page-banner__heading + .__cta{
     margin-top: 40px;
     display: inline-block;
+    font-size: 12px;
   }
 
   .v-page-banner__content{
     margin-bottom: 30px;
+  }
+
+  .v-page-banner__heading{
+    line-height: 1;
+    letter-spacing: 0;
+    font-size: 24px;
+    padding-block: 0;
+  }
+
+  .v-page-banner__section .lp-atb__button{
+    justify-self: center;
+    margin-top: var(--spacing);
   }
 {% endstyle %}
 <section class="v-page-banner__section">
@@ -93,15 +107,7 @@
       {% for block in section.settings.block %}
         <div class="v-banner-text ">{{ block.content }}</div>
       {% endfor %}
-      {% if section.settings.button_text != blank %}
-        {% if section.settings.link != blank %}
-          <a class="__cta v-page-banner__cta" href="{{ section.settings.link }}">
-            {{- section.settings.button_text | escape -}}
-          </a>
-        {% else %}
-          <div style="color: {{ section.settings.color }};">{{ section.settings.button_text | escape }}</div>
-        {% endif %}
-      {% endif %}
+      {% render 'v-add-to-bag', product: product, show_price: false %}
     </div>
   </div>
 </section>

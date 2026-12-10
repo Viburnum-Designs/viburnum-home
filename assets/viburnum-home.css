@@ -249,6 +249,10 @@ input.disabled[type=submit], input.disabled[type=button]{
   grid-template-columns: 20px auto;
 }
 
+.__white-bg{
+  background-color: #fff;
+}
+
 /* Icons
 =============*/
 .icon-map-pin{

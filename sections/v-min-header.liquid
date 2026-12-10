@@ -4,7 +4,7 @@
   }
   .v--min-header-grid {
     display: grid;
-    grid-template-columns: 300px 300px;
+    grid-template-columns: auto auto;
     justify-content: space-between;
     align-items: center;
   }
@@ -35,7 +35,7 @@
       </div>
 
       <div class="v--min-header-grid__grid-item__cta">
-        <button class="__cta __cta--black">Add To Cart</button>
+        {% render 'v-add-to-bag', product: product %}
       </div>
     </section>
   </header>

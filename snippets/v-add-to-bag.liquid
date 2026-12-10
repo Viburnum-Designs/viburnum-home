@@ -1,0 +1,216 @@
+{%- comment -%}
+  Landing page Add to Bag
+  ------------------------------------------------------------------
+  Renders price, optional variant + quantity pickers, and an Add to Bag
+  button for any product. Works without JS (posts to /cart/add); with JS
+  it adds via AJAX and then either fires a cart-refresh event or redirects.
+
+  Params:
+    product          {product}  required
+    button_label     {string}   default: 'Add to bag'
+    show_price       {boolean}  default: true
+    show_variants    {boolean}  default: true (only shown if product has >1 variant)
+    show_quantity    {boolean}  default: false
+    redirect_to_cart {boolean}  default: false (true = go to /cart after adding)
+    class            {string}   extra wrapper classes
+    id               {string}   unique suffix if the same product renders twice on a page (e.g. section.id)
+
+  Usage:
+    {% render 'landing-add-to-bag', product: product %}
+    {% render 'landing-add-to-bag', product: section.settings.product, show_quantity: true %}
+    {% render 'landing-add-to-bag', product: all_products['red-pom-pom-cream-art-deco-vase'] %}
+{%- endcomment -%}
+
+<style>
+  .lp-atb form {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .lp-atb__button {
+    display: flex;
+    gap: var(--min-spacing);
+  }
+</style>
+
+{%- if product != blank -%}
+  {%- liquid
+    assign label = button_label | default: 'Buy Now'
+    assign show_price = show_price | default: true, allow_false: true
+    assign show_variants = show_variants | default: true, allow_false: true
+    assign show_quantity = show_quantity | default: false, allow_false: true
+    assign redirect_to_cart = redirect_to_cart | default: false, allow_false: true
+    assign current_variant = product.selected_or_first_available_variant
+    assign uid = 'lp-atb-' | append: product.id
+    if id != blank
+      assign uid = uid | append: '-' | append: id
+    endif
+    assign has_variants = false
+    unless product.has_only_default_variant
+      assign has_variants = true
+    endunless
+  -%}
+
+  <div
+    class="lp-atb {{ class }}"
+    id="{{ uid }}"
+    data-lp-atb
+    data-redirect="{{ redirect_to_cart }}"
+  >
+    {%- form 'product', product, class: 'lp-atb__form' -%}
+      {%- if has_variants and show_variants -%}
+        <div class="lp-atb__field">
+          <label for="{{ uid }}-variant">{{ product.options | join: ' / ' }}</label>
+          <select id="{{ uid }}-variant" name="id" data-lp-atb-variant>
+            {%- for variant in product.variants -%}
+              <option
+                value="{{ variant.id }}"
+                data-price="{{ variant.price | money | escape }}"
+                data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
+                data-available="{{ variant.available }}"
+                {% if variant == current_variant %}
+                  selected
+                {% endif %}
+                {% unless variant.available %}
+                  disabled
+                {% endunless %}
+              >
+                {{ variant.title -}}
+                {%- unless variant.available %} — Sold out{% endunless %}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-lp-atb-variant>
+      {%- endif -%}
+
+      {%- if show_quantity -%}
+        <div class="lp-atb__field">
+          <label for="{{ uid }}-qty">Quantity</label>
+          <input id="{{ uid }}-qty" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+        </div>
+      {%- else -%}
+        <input type="hidden" name="quantity" value="1">
+      {%- endif -%}
+
+      <button
+        type="submit"
+        name="add"
+        class="lp-atb__button button button--primary __cta--black __cta"
+        data-lp-atb-button
+        data-label="{{ label | escape }}"
+        {% unless current_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        {%- if current_variant.available -%}{{ label }}{%- else -%}Sold out{%- endif -%}
+
+        {%- if show_price -%}
+          <div class="lp-atb__price" data-lp-atb-price aria-live="polite">
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="visually-hidden">Sale price</span>
+              <span class="lp-atb__price-sale">{{ current_variant.price | money }}</span>
+              <span class="visually-hidden">Regular price</span>
+              <s class="lp-atb__price-compare">{{ current_variant.compare_at_price | money }}</s>
+            {%- else -%}
+              <span>{{ current_variant.price | money }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </button>
+
+      <p class="lp-atb__message" data-lp-atb-message role="status" aria-live="polite" hidden></p>
+    {%- endform -%}
+  </div>
+
+  {%- comment -%} Script is printed once per page even if the snippet renders multiple times. {%- endcomment -%}
+  <script>
+    (function () {
+      if (window.__lpAtbInit) return;
+      window.__lpAtbInit = true;
+
+      var addUrl = {{ routes.cart_add_url | append: '.js' | json }};
+      var cartUrl = {{ routes.cart_url | json }};
+
+      function init(root) {
+        var form = root.querySelector('.lp-atb__form');
+        var btn = root.querySelector('[data-lp-atb-button]');
+        var msg = root.querySelector('[data-lp-atb-message]');
+        var select = root.querySelector('select[data-lp-atb-variant]');
+        var price = root.querySelector('[data-lp-atb-price]');
+        if (!form || !btn) return;
+
+        function setMessage(text, isError) {
+          if (!msg) return;
+          msg.textContent = text;
+          msg.hidden = !text;
+          msg.classList.toggle('lp-atb__message--error', !!isError);
+        }
+
+        if (select) {
+          select.addEventListener('change', function () {
+            var opt = select.options[select.selectedIndex];
+            var available = opt.dataset.available === 'true';
+            btn.disabled = !available;
+            btn.textContent = available ? btn.dataset.label : 'Sold out';
+            if (price) {
+              price.innerHTML = opt.dataset.compare
+                ? '<span class="lp-atb__price-sale">' + opt.dataset.price + '</span> <s class="lp-atb__price-compare">' + opt.dataset.compare + '</s>'
+                : '<span>' + opt.dataset.price + '</span>';
+            }
+            setMessage('');
+          });
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (btn.disabled) return;
+
+          btn.disabled = true;
+          btn.setAttribute('aria-busy', 'true');
+          setMessage('');
+
+          fetch(addUrl, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form)
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                if (!res.ok) throw new Error(data.description || data.message || 'Could not add to bag.');
+                return data;
+              });
+            })
+            .then(function (item) {
+              if (root.dataset.redirect === 'true') {
+                window.location.href = cartUrl;
+                return;
+              }
+              setMessage('Added to bag.');
+              // Hook for the theme's cart drawer / count. Listen for this in theme JS.
+              document.dispatchEvent(new CustomEvent('lp:cart:added', { bubbles: true, detail: { item: item } }));
+            })
+            .catch(function (err) {
+              setMessage(err.message, true);
+            })
+            .finally(function () {
+              btn.removeAttribute('aria-busy');
+              if (!select || select.options[select.selectedIndex].dataset.available === 'true') {
+                btn.disabled = false;
+              }
+            });
+        });
+      }
+
+      function boot() {
+        document.querySelectorAll('[data-lp-atb]').forEach(init);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+{%- endif -%}
