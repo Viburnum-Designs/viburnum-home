@@ -9,6 +9,7 @@
     product          {product}  required
     button_label     {string}   default: 'Add to bag'
     show_price       {boolean}  default: true
+    price_position   {string}   'inside' (in the button, default) or 'outside' (above the button)
     show_variants    {boolean}  default: true (only shown if product has >1 variant)
     show_quantity    {boolean}  default: false
     redirect_to_cart {boolean}  default: false (true = go to /cart after adding)
@@ -16,9 +17,9 @@
     id               {string}   unique suffix if the same product renders twice on a page (e.g. section.id)
 
   Usage:
-    {% render 'landing-add-to-bag', product: product %}
-    {% render 'landing-add-to-bag', product: section.settings.product, show_quantity: true %}
-    {% render 'landing-add-to-bag', product: all_products['red-pom-pom-cream-art-deco-vase'] %}
+    {% render 'v-add-to-bag', product: product %}
+    {% render 'v-add-to-bag', product: section.settings.product, show_quantity: true %}
+    {% render 'v-add-to-bag', product: product, price_position: 'outside' %}
 {%- endcomment -%}
 
 <style>
@@ -31,12 +32,21 @@
     display: flex;
     gap: var(--min-spacing);
   }
+
+  .lp-atb__price--outside {
+    display: block;
+    margin-bottom: var(--min-spacing);
+  }
 </style>
 
 {%- if product != blank -%}
   {%- liquid
     assign label = button_label | default: 'Buy Now'
     assign show_price = show_price | default: true, allow_false: true
+    assign price_outside = false
+    if price_position == 'outside'
+      assign price_outside = true
+    endif
     assign show_variants = show_variants | default: true, allow_false: true
     assign show_quantity = show_quantity | default: false, allow_false: true
     assign redirect_to_cart = redirect_to_cart | default: false, allow_false: true
@@ -94,6 +104,23 @@
         <input type="hidden" name="quantity" value="1">
       {%- endif -%}
 
+      {%- capture price_html -%}
+        {%- if show_price -%}
+          <span class="lp-atb__price{% if price_outside %} lp-atb__price--outside{% endif %}" data-lp-atb-price aria-live="polite">
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="visually-hidden">Sale price</span>
+              <span class="lp-atb__price-sale">{{ current_variant.price | money }}</span>
+              <span class="visually-hidden">Regular price</span>
+              <s class="lp-atb__price-compare">{{ current_variant.compare_at_price | money }}</s>
+            {%- else -%}
+              <span>{{ current_variant.price | money }}</span>
+            {%- endif -%}
+          </span>
+        {%- endif -%}
+      {%- endcapture -%}
+
+      {%- if price_outside -%}{{ price_html }}{%- endif -%}
+
       <button
         type="submit"
         name="add"
@@ -104,20 +131,11 @@
           disabled
         {% endunless %}
       >
-        {%- if current_variant.available -%}{{ label }}{%- else -%}Sold out{%- endif -%}
+        <span data-lp-atb-label>
+          {%- if current_variant.available -%}{{ label }}{%- else -%}Sold out{%- endif -%}
+        </span>
 
-        {%- if show_price -%}
-          <div class="lp-atb__price" data-lp-atb-price aria-live="polite">
-            {%- if current_variant.compare_at_price > current_variant.price -%}
-              <span class="visually-hidden">Sale price</span>
-              <span class="lp-atb__price-sale">{{ current_variant.price | money }}</span>
-              <span class="visually-hidden">Regular price</span>
-              <s class="lp-atb__price-compare">{{ current_variant.compare_at_price | money }}</s>
-            {%- else -%}
-              <span>{{ current_variant.price | money }}</span>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
+        {%- unless price_outside -%}{{ price_html }}{%- endunless -%}
       </button>
 
       <p class="lp-atb__message" data-lp-atb-message role="status" aria-live="polite" hidden></p>
@@ -139,6 +157,7 @@
         var msg = root.querySelector('[data-lp-atb-message]');
         var select = root.querySelector('select[data-lp-atb-variant]');
         var price = root.querySelector('[data-lp-atb-price]');
+        var label = root.querySelector('[data-lp-atb-label]');
         if (!form || !btn) return;
 
         function setMessage(text, isError) {
@@ -153,7 +172,7 @@
             var opt = select.options[select.selectedIndex];
             var available = opt.dataset.available === 'true';
             btn.disabled = !available;
-            btn.textContent = available ? btn.dataset.label : 'Sold out';
+            if (label) label.textContent = available ? btn.dataset.label : 'Sold out';
             if (price) {
               price.innerHTML = opt.dataset.compare
                 ? '<span class="lp-atb__price-sale">' + opt.dataset.price + '</span> <s class="lp-atb__price-compare">' + opt.dataset.compare + '</s>'

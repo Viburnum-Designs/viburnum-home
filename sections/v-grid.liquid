@@ -215,23 +215,37 @@
               }
             </style>
             <div class="lp-product-details __white-bg">
-              <h2>The Details</h2>
-              <div class="lp-product-details__item">
-                <h3 class="product-details__heading">Size</h3>
-                <p>7" W × 8" H</p>
-              </div>
-              <div class="lp-product-details__item">
-                <h3 class="product-details__heading">Materials</h3>
-                <p>Faux pompom blooms and greenery, white ceramic vase</p>
-              </div>
-              <div class="lp-product-details__item">
-                <h3 class="product-details__heading">Care</h3>
-                <p>No maintenance required</p>
-              </div>
-              <div class="lp-product-details__item">
-                <h3 class="product-details__heading">Shipping</h3>
-                <p>Generally 7–10 days</p>
-              </div>
+              {%- if block.settings.heading != blank -%}
+                <h2>{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.size != blank -%}
+                <div class="lp-product-details__item">
+                  <h3 class="product-details__heading">Size</h3>
+                  <p>{{ block.settings.size | escape }}</p>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.materials != blank -%}
+                <div class="lp-product-details__item">
+                  <h3 class="product-details__heading">Materials</h3>
+                  <p>{{ block.settings.materials | escape }}</p>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.care != blank -%}
+                <div class="lp-product-details__item">
+                  <h3 class="product-details__heading">Care</h3>
+                  <p>{{ block.settings.care | escape }}</p>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.shipping != blank -%}
+                <div class="lp-product-details__item">
+                  <h3 class="product-details__heading">Shipping</h3>
+                  <p>{{ block.settings.shipping | escape }}</p>
+                </div>
+              {%- endif -%}
+            </div>
+          {% when 'custom_html' %}
+            <div class="v-grid__custom-html">
+              {{ block.settings.custom_html }}
             </div>
         {% endcase %}
       </li>
@@ -642,13 +656,44 @@
       "settings": [
         {
           "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "The Details"
+        },
+        {
+          "type": "text",
+          "id": "size",
+          "label": "Size",
+          "default": "7\" W × 8\" H"
+        },
+        {
+          "type": "text",
           "id": "materials",
-          "label": "Product Materials"
+          "label": "Product Materials",
+          "default": "Faux pompom blooms and greenery, white ceramic vase"
         },
         {
           "type": "text",
           "id": "care",
-          "label": "Care"
+          "label": "Care",
+          "default": "No maintenance required"
+        },
+        {
+          "type": "text",
+          "id": "shipping",
+          "label": "Shipping",
+          "default": "Generally 7–10 days"
+        }
+      ]
+    },
+    {
+      "type": "custom_html",
+      "name": "Custom HTML",
+      "settings": [
+        {
+          "type": "html",
+          "id": "custom_html",
+          "label": "HTML"
         }
       ]
     }

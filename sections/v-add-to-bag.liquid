@@ -1,0 +1,173 @@
+{%- liquid
+  assign atb_product = section.settings.product | default: product
+  assign show_price = true
+  if section.settings.price_position == 'hidden'
+    assign show_price = false
+  endif
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .v-add-to-bag {
+    display: flex;
+    flex-direction: column;
+    align-items: {{ section.settings.alignment }};
+    text-align: {{ section.settings.alignment | replace: 'flex-start', 'left' | replace: 'flex-end', 'right' }};
+  }
+{% endstyle %}
+
+<section class="v-add-to-bag __container">
+  {% render 'v-spacing', size: section.settings.top_padding %}
+
+  {%- if atb_product != blank -%}
+    {% render 'v-add-to-bag',
+      product: atb_product,
+      button_label: section.settings.button_label,
+      show_price: show_price,
+      price_position: section.settings.price_position,
+      show_variants: section.settings.show_variants,
+      show_quantity: section.settings.show_quantity,
+      redirect_to_cart: section.settings.redirect_to_cart,
+      id: section.id
+    %}
+  {%- elsif request.design_mode -%}
+    <p>Select a product to show the Add to Bag button.</p>
+  {%- endif -%}
+
+  {% render 'v-spacing', size: section.settings.bottom_padding %}
+</section>
+
+{% schema %}
+{
+  "name": "V Add To Bag",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave empty on product templates to use the current product."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Add to bag"
+    },
+    {
+      "type": "select",
+      "id": "price_position",
+      "label": "Price",
+      "options": [
+        {
+          "value": "inside",
+          "label": "Inside the button"
+        },
+        {
+          "value": "outside",
+          "label": "Outside the button"
+        },
+        {
+          "value": "hidden",
+          "label": "Hidden"
+        }
+      ],
+      "default": "inside"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_variants",
+      "label": "Show variant picker",
+      "info": "Only shown when the product has more than one variant.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "redirect_to_cart",
+      "label": "Go to cart after adding",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "top_padding",
+      "label": "Top Padding",
+      "options": [
+        {
+          "value": "0",
+          "label": "None"
+        },
+        {
+          "value": "min",
+          "label": "Min Spacing"
+        },
+        {
+          "value": "med",
+          "label": "Medium Spacing"
+        },
+        {
+          "value": "max",
+          "label": "Maximum Spacing"
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "type": "select",
+      "id": "bottom_padding",
+      "label": "Bottom Padding",
+      "options": [
+        {
+          "value": "0",
+          "label": "None"
+        },
+        {
+          "value": "min",
+          "label": "Min Spacing"
+        },
+        {
+          "value": "med",
+          "label": "Medium Spacing"
+        },
+        {
+          "value": "max",
+          "label": "Maximum Spacing"
+        }
+      ],
+      "default": "0"
+    }
+  ],
+  "presets": [
+    {
+      "name": "V Add To Bag",
+      "category": "Viburnum Sections"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

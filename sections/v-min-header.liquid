@@ -1,3 +1,4 @@
+{%- assign atb_product = section.settings.product | default: product -%}
 <style>
   .v--min-header {
     padding: var(--min-spacing);
@@ -35,7 +36,7 @@
       </div>
 
       <div class="v--min-header-grid__grid-item__cta">
-        {% render 'v-add-to-bag', product: product %}
+        {% render 'v-add-to-bag', product: atb_product, id: section.id %}
       </div>
     </section>
   </header>
@@ -45,6 +46,12 @@
 {
   "name": "V Min Header",
   "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Used for the Add to Bag button. Leave empty on product templates to use the current product."
+    },
     {
       "type": "image_picker",
       "id": "logo",
