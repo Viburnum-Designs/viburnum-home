@@ -1,3 +1,4 @@
+{%- assign atb_product = section.settings.product | default: product -%}
 {% assign onboarding = false %}
 
 {% if section.settings.image == blank %}
@@ -107,7 +108,7 @@
       {% for block in section.settings.block %}
         <div class="v-banner-text ">{{ block.content }}</div>
       {% endfor %}
-      {% render 'v-add-to-bag', product: product, show_price: false %}
+      {% render 'v-add-to-bag', product: atb_product, show_price: false, id: section.id %}
     </div>
   </div>
 </section>
@@ -116,6 +117,12 @@
 {
   "name": "Product Banner",
   "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Used for the Add to Bag button. Leave empty on product templates to use the current product."
+    },
     {
       "type": "header",
       "content": "Image"

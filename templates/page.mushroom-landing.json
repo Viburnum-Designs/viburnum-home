@@ -1,0 +1,293 @@
+{
+  "sections": {
+    "v_min_header_Fycizt": {
+      "type": "v-min-header",
+      "name": "V Min Header",
+      "settings": {
+        "logo_text": "VIBURNUM HOME"
+      }
+    },
+    "v_file_loader_AE9pKf": {
+      "type": "v-file-loader",
+      "name": "V CSS & JS Files Loader",
+      "settings": {
+        "css_name": "v-landing-pages.css",
+        "js_name": ""
+      }
+    },
+    "v_product_banner_7mbbJn": {
+      "type": "v-product-banner",
+      "blocks": {
+        "text_argDEG": {
+          "type": "text",
+          "settings": {
+            "content": "",
+            "desktop_size": 3,
+            "text_font": "heading_font"
+          }
+        }
+      },
+      "block_order": [
+        "text_argDEG"
+      ],
+      "name": "V Product Banner",
+      "settings": {
+        "title": "",
+        "title_bottom_margin": "0",
+        "title_mobile_bottom_margin": "0",
+        "text": "",
+        "content_position": "center-center",
+        "color": "#333333",
+        "overlay_background": "#000000",
+        "overlay_opacity": 0,
+        "link": "",
+        "button_text": "Button"
+      }
+    },
+    "v_grid_TBbrrw": {
+      "type": "v-grid",
+      "blocks": {
+        "feature_card_y6HWxB": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "Always In Bloom",
+            "feature_card_text": "<p>Faux florals designed to provide lasting beauty with no maintenance required.</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_EPkbjq": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_CQwKYC": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_y6HWxB",
+        "feature_card_EPkbjq",
+        "feature_card_CQwKYC"
+      ],
+      "name": "V Grid",
+      "settings": {
+        "section_css_class": "product-features-section",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "layout": "full-width",
+        "bleed": true,
+        "detect_when_in_view": false,
+        "column-gap": "20px",
+        "row-gap": "0",
+        "text_alignment": "center",
+        "align_items": "stretch",
+        "justify_items": "center",
+        "section_heading": "",
+        "columns_desktop": "3",
+        "custom-breakpoint": "767",
+        "columns_mobile": "3",
+        "reverse-on-mobile": false
+      }
+    },
+    "v_grid_tGQCWJ": {
+      "type": "v-grid",
+      "blocks": {
+        "feature_card_jpyqGL": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_ymgAqE": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_acchkY": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_jpyqGL",
+        "feature_card_ymgAqE",
+        "feature_card_acchkY"
+      ],
+      "name": "V Grid",
+      "settings": {
+        "section_css_class": "details-section",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "layout": "full-width",
+        "bleed": true,
+        "detect_when_in_view": false,
+        "column-gap": "20px",
+        "row-gap": "0",
+        "text_alignment": "left",
+        "align_items": "stretch",
+        "justify_items": "center",
+        "section_heading": "",
+        "columns_desktop": "3",
+        "custom-breakpoint": "767",
+        "columns_mobile": "3",
+        "reverse-on-mobile": false
+      }
+    },
+    "v_grid_yerm4X": {
+      "type": "v-grid",
+      "blocks": {
+        "feature_card_BkEJJJ": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_mNzbbt": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "",
+            "feature_card_text": "",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "product_details_ztBTG9": {
+          "type": "product_details",
+          "settings": {
+            "materials": "",
+            "care": "",
+            "heading": "The Details",
+            "size": "",
+            "shipping": "Generally 7–10 days"
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_BkEJJJ",
+        "feature_card_mNzbbt",
+        "product_details_ztBTG9"
+      ],
+      "name": "V Grid",
+      "settings": {
+        "section_css_class": "details-section",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "layout": "full-width",
+        "bleed": true,
+        "detect_when_in_view": false,
+        "column-gap": "20px",
+        "row-gap": "0",
+        "text_alignment": "left",
+        "align_items": "stretch",
+        "justify_items": "center",
+        "section_heading": "",
+        "columns_desktop": "3",
+        "custom-breakpoint": "767",
+        "columns_mobile": "3",
+        "reverse-on-mobile": false
+      }
+    },
+    "v_grid_4LBidd": {
+      "type": "v-grid",
+      "blocks": {
+        "feature_card_DwVny8": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "Real people, real help",
+            "feature_card_text": "<p>info@viburnumhome.com</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_V4bccG": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "Two New Jersey shops",
+            "feature_card_text": "<p>Summit & Princeton</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        },
+        "feature_card_jXBf9m": {
+          "type": "feature_card",
+          "settings": {
+            "feature_card_heading": "In-store pickup",
+            "feature_card_text": "<p>Usually ready in 24 hours</p>",
+            "feature_card_url": "",
+            "feature_card_button_text": "",
+            "link_whole_feature_card": false
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_DwVny8",
+        "feature_card_V4bccG",
+        "feature_card_jXBf9m"
+      ],
+      "name": "V Grid",
+      "settings": {
+        "section_css_class": "how-to-get-section __white-bg",
+        "top_padding": "0",
+        "bottom_padding": "0",
+        "layout": "full-width",
+        "bleed": false,
+        "detect_when_in_view": false,
+        "column-gap": "0",
+        "row-gap": "0",
+        "text_alignment": "center",
+        "align_items": "center",
+        "justify_items": "center",
+        "section_heading": "",
+        "columns_desktop": "3",
+        "custom-breakpoint": "767",
+        "columns_mobile": "4",
+        "reverse-on-mobile": false
+      }
+    }
+  },
+  "order": [
+    "v_min_header_Fycizt",
+    "v_file_loader_AE9pKf",
+    "v_product_banner_7mbbJn",
+    "v_grid_TBbrrw",
+    "v_grid_tGQCWJ",
+    "v_grid_yerm4X",
+    "v_grid_4LBidd"
+  ]
+}

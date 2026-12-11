@@ -201,8 +201,11 @@
         "product_details_ztBTG9": {
           "type": "product_details",
           "settings": {
-            "materials": "",
-            "care": ""
+            "materials": "Faux pompom blooms and greenery, white ceramic vase",
+            "care": "No maintenance required",
+            "heading": "The Details",
+            "size": "7\" W × 8\" H",
+            "shipping": "Generally 7–10 days"
           }
         }
       },
