@@ -120,7 +120,7 @@
         "section_heading": "",
         "columns_desktop": "3",
         "custom-breakpoint": "767",
-        "columns_mobile": "3",
+        "columns_mobile": "1",
         "reverse-on-mobile": false
       }
     },
@@ -292,14 +292,14 @@
         "bleed": false,
         "detect_when_in_view": false,
         "column-gap": "0",
-        "row-gap": "0",
+        "row-gap": "24px",
         "text_alignment": "center",
         "align_items": "center",
         "justify_items": "center",
         "section_heading": "",
         "columns_desktop": "3",
         "custom-breakpoint": "767",
-        "columns_mobile": "4",
+        "columns_mobile": "1",
         "reverse-on-mobile": false
       }
     }
