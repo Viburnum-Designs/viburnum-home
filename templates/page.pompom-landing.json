@@ -1,9 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "v_min_header_Fycizt": {
       "type": "v-min-header",
       "name": "V Min Header",
       "settings": {
+        "product": "pom-pom-arrangement-in-gingko-ceramic-vase",
         "logo_text": "VIBURNUM HOME"
       }
     },
@@ -18,7 +28,15 @@
     "v_product_banner_7mbbJn": {
       "type": "v-product-banner",
       "blocks": {
-        "text_argDEG": {
+        "text_AEGzkB": {
+          "type": "text",
+          "settings": {
+            "content": "",
+            "desktop_size": 3,
+            "text_font": "heading_font"
+          }
+        },
+        "text_bC4Vwk": {
           "type": "text",
           "settings": {
             "content": "",
@@ -28,10 +46,13 @@
         }
       },
       "block_order": [
-        "text_argDEG"
+        "text_AEGzkB",
+        "text_bC4Vwk"
       ],
       "name": "V Product Banner",
       "settings": {
+        "product": "",
+        "image": "shopify://shop_images/red-pompom__banner.webp",
         "title": "",
         "title_bottom_margin": "0",
         "title_mobile_bottom_margin": "0",
@@ -158,7 +179,7 @@
         "section_heading": "",
         "columns_desktop": "3",
         "custom-breakpoint": "767",
-        "columns_mobile": "3",
+        "columns_mobile": "1",
         "reverse-on-mobile": false
       }
     },
@@ -168,6 +189,7 @@
         "feature_card_BkEJJJ": {
           "type": "feature_card",
           "settings": {
+            "image": "shopify://shop_images/red-pompom--closeup.jpg",
             "feature_card_heading": "",
             "feature_card_text": "",
             "feature_card_url": "",
@@ -178,6 +200,7 @@
         "feature_card_mNzbbt": {
           "type": "feature_card",
           "settings": {
+            "image": "shopify://shop_images/musroom-vase--closeup.webp",
             "feature_card_heading": "",
             "feature_card_text": "",
             "feature_card_url": "",
@@ -188,10 +211,10 @@
         "product_details_ztBTG9": {
           "type": "product_details",
           "settings": {
-            "materials": "Faux pompom blooms and greenery, white ceramic vase",
-            "care": "No maintenance required",
             "heading": "The Details",
             "size": "7\" W × 8\" H",
+            "materials": "Faux pompom blooms and greenery, white ceramic vase",
+            "care": "No maintenance required",
             "shipping": "Generally 7–10 days"
           }
         }
@@ -217,7 +240,7 @@
         "section_heading": "",
         "columns_desktop": "3",
         "custom-breakpoint": "767",
-        "columns_mobile": "3",
+        "columns_mobile": "1",
         "reverse-on-mobile": false
       }
     },
